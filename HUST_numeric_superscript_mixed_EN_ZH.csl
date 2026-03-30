@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       version="1.0"
+       class="in-text"
+       default-locale="en-US">
+  <info>
+    <title>HUST Numeric Superscript Mixed Chinese-English</title>
+    <id>http://www.zotero.org/styles/hust-numeric-superscript-mixed-chinese-english</id>
+    <link href="http://www.zotero.org/styles/hust-numeric-superscript-mixed-chinese-english" rel="self"/>
+    <author>
+      <name>OpenAI</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="generic-base"/>
+    <summary>Custom numeric superscript style with bibliography tailored to mixed Chinese-English thesis requirements shared by the user.</summary>
+    <updated>2026-03-30T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale xml:lang="en">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="edition" form="short">ed.</term>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+
+  <locale xml:lang="zh-CN">
+    <terms>
+      <term name="et-al">等</term>
+      <term name="edition" form="short">版</term>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+
+  <macro name="citation-number">
+    <text variable="citation-number"/>
+  </macro>
+
+  <macro name="author">
+    <choose>
+      <if variable="author">
+        <choose>
+          <if variable="language" match="any">
+            <choose>
+              <if variable="language" match="any">
+                <choose>
+                  <if variable="language">
+                    <choose>
+                      <if variable="language" contains="zh">
+                        <names variable="author" delimiter=", " et-al-min="7" et-al-use-first="6">
+                          <name name-as-sort-order="all" sort-separator="" delimiter=", " initialize="false"/>
+                          <et-al/>
+                        </names>
+                      </if>
+                      <else>
+                        <names variable="author" delimiter=", " et-al-min="7" et-al-use-first="6">
+                          <name and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="first" sort-separator=", ">
+                            <name-part name="given" text-case="capitalize-first"/>
+                            <name-part name="family"/>
+                          </name>
+                          <et-al/>
+                        </names>
+                      </else>
+                    </choose>
+                  </if>
+                </choose>
+              </if>
+            </choose>
+          </if>
+          <else>
+            <names variable="author" delimiter=", " et-al-min="7" et-al-use-first="6">
+              <name and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="first" sort-separator=", ">
+                <name-part name="given" text-case="capitalize-first"/>
+                <name-part name="family"/>
+              </name>
+              <et-al/>
+            </names>
+          </else>
+        </choose>
+      </if>
+      <else-if variable="editor">
+        <names variable="editor" delimiter=", " et-al-min="7" et-al-use-first="6">
+          <name and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="first" sort-separator=", ">
+            <name-part name="given"/>
+            <name-part name="family"/>
+          </name>
+          <et-al/>
+        </names>
+      </else-if>
+    </choose>
+  </macro>
+
+  <macro name="translator">
+    <choose>
+      <if variable="translator">
+        <choose>
+          <if variable="language" contains="zh">
+            <names variable="translator" delimiter=", ">
+              <name name-as-sort-order="all" sort-separator="" delimiter=", " initialize="false"/>
+            </names>
+          </if>
+          <else>
+            <names variable="translator" delimiter=", ">
+              <name initialize-with=". " name-as-sort-order="first" sort-separator=", ">
+                <name-part name="given"/>
+                <name-part name="family"/>
+              </name>
+            </names>
+          </else>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="title">
+    <text variable="title"/>
+  </macro>
+
+  <macro name="edition">
+    <choose>
+      <if variable="edition">
+        <choose>
+          <if variable="language" contains="zh">
+            <group delimiter="">
+              <text variable="edition"/>
+              <text term="edition" form="short"/>
+            </group>
+          </if>
+          <else>
+            <group delimiter=" ">
+              <number variable="edition" form="ordinal"/>
+              <text term="edition" form="short"/>
+            </group>
+          </else>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+
+  <macro name="publisher-place-publisher-year">
+    <group delimiter=", ">
+      <group delimiter=": ">
+        <text variable="publisher-place"/>
+        <text variable="publisher"/>
+      </group>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+
+  <macro name="year-volume-issue-pages">
+    <group delimiter=", ">
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+      <group delimiter="">
+        <text variable="volume"/>
+        <group prefix="(" suffix=")">
+          <text variable="issue"/>
+        </group>
+      </group>
+      <text variable="page"/>
+    </group>
+  </macro>
+
+  <macro name="event-details">
+    <group delimiter=", ">
+      <text variable="event-place"/>
+      <text variable="event"/>
+      <text variable="publisher"/>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+
+  <macro name="patent-number-block">
+    <group delimiter=", ">
+      <text variable="jurisdiction"/>
+      <text variable="genre"/>
+      <text variable="number"/>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+
+  <macro name="thesis-type">
+    <choose>
+      <if variable="genre">
+        <text variable="genre"/>
+      </if>
+      <else>
+        <text value="Master's degree thesis"/>
+      </else>
+    </choose>
+  </macro>
+
+  <citation collapse="citation-number" vertical-align="sup" after-collapse-delimiter=",">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter="],[">
+      <text macro="citation-number"/>
+    </layout>
+  </citation>
+
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix="">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <text value="	"/>
+      <choose>
+
+        <if type="book">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="title"/>
+            <choose>
+              <if variable="edition translator page">
+                <group delimiter=". ">
+                  <group delimiter=". ">
+                    <text macro="edition"/>
+                    <text macro="translator"/>
+                  </group>
+                  <text macro="publisher-place-publisher-year"/>
+                  <text variable="page"/>
+                </group>
+              </if>
+              <else>
+                <text macro="publisher-place-publisher-year"/>
+              </else>
+            </choose>
+          </group>
+        </if>
+
+        <else-if type="chapter paper-conference">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="title"/>
+            <group delimiter=", ">
+              <text value="in:" text-case="lowercase"/>
+              <text variable="container-title"/>
+              <text variable="event-place"/>
+              <text variable="event"/>
+              <text variable="publisher"/>
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+            </group>
+            <text variable="page" prefix=": "/>
+          </group>
+        </else-if>
+
+        <else-if type="article-journal article-magazine article-newspaper">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="title"/>
+            <text variable="container-title"/>
+            <group delimiter=", ">
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+              <group delimiter="">
+                <text variable="volume"/>
+                <group prefix="(" suffix=")">
+                  <text variable="issue"/>
+                </group>
+              </group>
+              <text variable="page"/>
+            </group>
+          </group>
+        </else-if>
+
+        <else-if type="patent">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="title"/>
+            <text macro="patent-number-block"/>
+          </group>
+        </else-if>
+
+        <else-if type="thesis">
+          <group delimiter=". ">
+            <text macro="author"/>
+            <group delimiter="">
+              <text macro="title"/>
+              <text value="["/>
+              <text macro="thesis-type"/>
+              <text value="]"/>
+            </group>
+            <group delimiter=": ">
+              <text variable="publisher-place"/>
+              <group delimiter=", ">
+                <text variable="publisher"/>
+                <date variable="issued">
+                  <date-part name="year"/>
+                </date>
+              </group>
+            </group>
+          </group>
+        </else-if>
+
+        <else>
+          <group delimiter=". ">
+            <text macro="author"/>
+            <text macro="title"/>
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <text variable="publisher-place"/>
+              <text variable="publisher"/>
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+              <text variable="page"/>
+            </group>
+          </group>
+        </else>
+
+      </choose>
+    </layout>
+  </bibliography>
+</style>
